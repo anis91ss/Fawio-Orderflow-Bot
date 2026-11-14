@@ -1,0 +1,10 @@
+# Simulation defaults given by the project owner; not guaranteed account fees.
+# If OKX_API_KEY / OKX_API_SECRET / OKX_API_PASSPHRASE are set in the environment (read-only key),
+# the actual account rates replace these values at start when use_account_fees is true.
+use_account_fees: true
+spot:
+  maker: 0.0008     # 0.08 %
+  taker: 0.0010     # 0.10 %
+swap:
+  maker: 0.0002     # 0.02 %
+  taker: 0.0005     # 0.05 %

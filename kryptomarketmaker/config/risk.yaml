@@ -1,0 +1,18 @@
+mode: paper                    # the only supported mode; there is no live order code
+start_equity: 10000            # virtual USDT
+leverage: 1
+risk_per_trade: 0.005          # 0.5 % of equity incl. fees and execution costs
+max_daily_loss: 0.02           # 2 % of equity at start of the UTC day (realised + open risk)
+max_open_positions: 5
+max_notional_frac: 0.4         # per position, fraction of equity * leverage
+max_total_notional_frac: 1.0
+execution:
+  entry_order: market          # market | limit_post_only
+  slippage_bps: 2.0            # per taker fill, on top of half the spread
+  default_spread_bps: 1.0      # used when no live order book is available
+  max_participation: 0.10      # max share of a bar's volume per fill (partial fills); null = off
+  limit_ttl_bars: 5
+  tp_requires_trade_through: true
+  tp1_fraction: 0.5
+  breakeven_after_tp1: true
+poll_seconds: 20

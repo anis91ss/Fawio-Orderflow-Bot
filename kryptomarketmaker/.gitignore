@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+.env
+*.key
+/data/
+/logs/
+*.sqlite
+*.sqlite-journal
+/reports/*
+!/reports/.gitkeep
+!/reports/README.md

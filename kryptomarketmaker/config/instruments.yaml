@@ -1,0 +1,28 @@
+# Instruments. IDs are looked up on the exchange at start; a missing instrument disables the coin
+# (it is never invented). Contract sizes, tick and lot sizes always come from the OKX API.
+okx_base_url: https://www.okx.com      # regional entities use other hosts (e.g. EEA) - verify for your account
+deribit_base_url: https://www.deribit.com
+bar: 1m
+candle_history: 300
+coins:
+  BTC:
+    swap: BTC-USDT-SWAP
+    spot: BTC-USDT
+    # option data sources in order of preference; first source with a valid chain is used
+    options: [{source: deribit}, {source: okx, family: BTC-USD}]
+  ETH:
+    swap: ETH-USDT-SWAP
+    spot: ETH-USDT
+    options: [{source: deribit}, {source: okx, family: ETH-USD}]
+  SOL:
+    swap: SOL-USDT-SWAP
+    spot: SOL-USDT
+    options: [{source: deribit}]         # Deribit linear USDC options; thin liquidity
+  XRP:
+    swap: XRP-USDT-SWAP
+    spot: XRP-USDT
+    options: [{source: deribit}]         # Deribit linear USDC options; thin liquidity
+  ZEC:
+    swap: ZEC-USDT-SWAP
+    spot: ZEC-USDT
+    options: []                          # no listed option market known -> strategies data-inactive

@@ -1,0 +1,23 @@
+# Strategy and analytics parameters. Values are engineering defaults, NOT optimised or validated.
+options_analytics:
+  scenario: classic            # dealer-sign ASSUMPTION: classic | dealer_short_all | dealer_long_all
+  max_dte_days: 7              # only expiries within this horizon (short-dated gamma dominates hedging)
+  expiry_weighting: none       # none | exp_decay
+  wall_metric: gamma           # gamma | oi
+  refresh_minutes: 5
+  min_quotes: 10
+# UTC windows (hypothesis: after the 08:00 UTC daily expiry and around the US cash open)
+sessions: [["08:00", "10:00"], ["13:30", "15:30"]]
+gamma_wall_reversal:
+  enabled: true
+  regime_filter: ANY            # ANY | NON_NEGATIVE | POSITIVE - see docs/strategy_rules.md
+  use_sessions: true
+  require_orderflow: false
+gamma_driven_breakout:
+  enabled: true
+  require_negative_gamma: true
+  use_sessions: false
+  require_orderflow: false
+evaluator:
+  min_score: 50
+  min_rr_net: 1.2
